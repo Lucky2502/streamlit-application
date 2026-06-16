@@ -1,5 +1,8 @@
 import streamlit as st
 
+# =====================================
+# PAGE CONFIG (MUST BE FIRST)
+# =====================================
 st.set_page_config(
     page_title="TargetWise",
     page_icon="🎯",
@@ -7,27 +10,21 @@ st.set_page_config(
 )
 
 # =====================================
-# LOAD CSS
+# LOAD PREMIUM THEME CSS
 # =====================================
-
-try:
-    with open("style.css") as f:
-        st.markdown(
-            f"<style>{f.read()}</style>",
-            unsafe_allow_html=True
-        )
-except:
-    pass
+with open("targetwise-theme.css") as f:
+    st.markdown(
+        f"<style>{f.read()}</style>",
+        unsafe_allow_html=True
+    )
 
 # =====================================
-# PORTAL SELECTOR
+# PORTAL SELECTOR UI
 # =====================================
 
 st.markdown("# 🎯 TargetWise")
 
-st.markdown(
-    "### AI-powered market intelligence platform"
-)
+st.markdown("### AI-powered market intelligence platform")
 
 st.write("")
 st.write("Select how you'd like to continue.")
@@ -40,17 +37,13 @@ col1, col2 = st.columns(2)
 # =====================================
 
 with col1:
-
     st.markdown("## 🏢 Business Portal")
 
     st.write(
         "Analytics, AI Insights, Marketing Intelligence and Growth Tools."
     )
 
-    if st.button(
-        "Open Business Portal",
-        use_container_width=True
-    ):
+    if st.button("Open Business Portal", use_container_width=True):
         st.switch_page("pages/1_Dashboard.py")
 
 # =====================================
@@ -58,15 +51,11 @@ with col1:
 # =====================================
 
 with col2:
-
     st.markdown("## 👤 Customer Portal")
 
     st.write(
         "Rewards, recommendations, offers and personalised experiences."
     )
 
-    if st.button(
-        "Open Customer Portal",
-        use_container_width=True
-    ):
+    if st.button("Open Customer Portal", use_container_width=True):
         st.switch_page("pages/12_Customer_Dashboard.py")
